@@ -143,3 +143,13 @@ code { font-family: var(--mono); font-size: .9em; }
 .card h2 { font-size: 1.15rem; text-transform: none; letter-spacing: 0; color: var(--text); margin: 0 0 10px; }
 .card p { color: var(--muted); margin: 0 0 12px; }
 .card .note { font-size: .88rem; color: var(--accent-2); }
+
+.section-head {
+  font-size: .85rem; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--muted); margin: 8px 0 14px; font-weight: 600;
+}
+.service-card h3 {
+  font-size: 1.15rem; text-transform: none; letter-spacing: 0;
+  color: var(--text); margin: 0 0 10px;
+}
+.service-card .kind-badge { margin-bottom: 10px; }
