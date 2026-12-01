@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Gyrelight</title>
+<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#05060f;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;color:#eef;
+-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:rgba(5,6,15,.55);padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+.ov.on{display:flex}
+h1{margin:0;font-size:clamp(38px,9vmin,84px);letter-spacing:.12em;font-weight:800;background:linear-gradient(90deg,#ffd36b,#ff7ab6,#7ad7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0;font-size:clamp(26px,6vmin,48px);letter-spacing:.08em}
+p{margin:0;opacity:.85;font-size:clamp(14px,2.6vmin,18px)}
+button{font:inherit;font-weight:700;font-size:clamp(16px,3vmin,20px);color:#0b0d1d;background:#ffd36b;border:0;border-radius:999px;padding:12px 28px;min-width:200px;cursor:pointer;box-shadow:0 4px 0 #b88a2a;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a2a}
+button.alt{background:#2a2f55;color:#eef;box-shadow:0 4px 0 #15182f}
+button.rw{background:#7ad7ff;box-shadow:0 4px 0 #3d8fb3}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.small{font-size:13px;opacity:.6}
+#hud{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));display:none;gap:8px}
+#hud.on{display:flex}
+#hud button{min-width:0;width:44px;height:44px;padding:0;font-size:18px;border-radius:12px;background:rgba(42,47,85,.8);color:#eef;box-shadow:none}
+#trails{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:520px}
+.tr{width:86px;padding:8px 4px;border-radius:12px;background:#1a1d38;border:2px solid transparent;cursor:pointer;font-size:12px}
+.tr.sel{border-color:#ffd36b}.tr.lock{opacity:.4;cursor:default}
+.sw{height:14px;border-radius:7px;margin:0 auto 6px;width:60px}
+#stats{display:grid;grid-template-columns:auto auto;gap:4px 18px;font-size:clamp(15px,2.8vmin,19px)}
+#stats b{text-align:right}
+#nb{color:#ffd36b;font-weight:800;display:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><button id="bMute" aria-label="Sound">🔊</button><button id="bPause" aria-label="Pause">II</button></div>
+<div id="menu" class="ov on">
+  <h1>GYRELIGHT</h1>
+  <p id="mSub"></p>
+  <div class="row"><button id="bPlay"></button></div>
+  <div class="row"><button id="bDaily" class="alt"></button><button id="bTrails" class="alt"></button></div>
+  <div class="row"><button id="bSnd" class="alt"></button><button id="bLang" class="alt"></button></div>
+  <p class="small" id="mBest"></p>
+</div>
+<div id="trailsOv" class="ov"><h2 id="tTitle"></h2><div id="trails"></div><button id="bTBack" class="alt"></button></div>
+<div id="pause" class="ov"><h2 id="pTitle"></h2><button id="bResume"></button><button id="bPMenu" class="alt"></button></div>
+<div id="over" class="ov">
+  <h2 id="oTitle"></h2><div id="nb"></div>
+  <div id="stats"></div>
+  <button id="bCont" class="rw"></button>
+  <div class="row"><button id="bRetry"></button><button id="bOMenu" class="alt"></button></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
